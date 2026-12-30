@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>予約サイト管理</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="予約サイト管理">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://script.google.com">
+<style>
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;box-sizing:border-box;background:#fff;color:#16324f;font-family:'Hiragino Sans',sans-serif;font-size:16px;line-height:1.6;text-align:center}
+img{width:96px;height:96px;border-radius:22px}
+h1{margin:0;font-size:24px}
+p{margin:0}
+ol{margin:0;padding-left:1.4em;text-align:left}
+a{display:inline-flex;align-items:center;min-height:50px;padding:0 28px;border-radius:8px;background:#16324f;color:#fff;font-weight:700;text-decoration:none}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<img src="apple-touch-icon.png" alt="">
+<h1>予約サイト管理</h1>
+<p id="wait" hidden>開いています…</p>
+<div id="add" hidden><ol><li>共有ボタン（四角から矢印が出ているマーク）を押す</li><li>「ホーム画面に追加」を押す</li><li>右上の「追加」を押す</li></ol></div>
+<a id="open">アプリを開く</a>
+<script>
+// ↓ アプリのアドレス（…/exec で終わるもの）
+var APP_URL = 'https://script.google.com/macros/s/AKfycbwID1Atja4gO5hjJFqEJCvNqFaLnloWEs1OJqt0u1U4fLWe4AVxylbCy-xj5y9vHgnUTg/exec';
+document.getElementById('open').href = APP_URL;
+// ホーム画面から開いたときは、すぐアプリへ進む。Safariで開いたときは、追加のしかたを見せる
+var fromHome = navigator.standalone === true || location.search === '?open';
+document.getElementById(fromHome ? 'wait' : 'add').hidden = false;
+if (fromHome) location.href = APP_URL;
+else history.replaceState(null, '', '?open'); // この状態でホーム画面に追加される
+</script>
+</body>
+</html>
